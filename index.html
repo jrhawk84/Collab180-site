@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Purchase Calculator | Collab180 × PRMI ZeroDownHomes.ai</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand-collab">Collab<span>180</span></div>
+      <div class="brand-sep">×</div>
+      <div class="brand-prmi">
+        <span class="reach-label">Reach™</span>
+        <span class="prmi-label">PRMI · ZeroDownHomes.ai</span>
+      </div>
+    </div>
+    <h1 class="header-title">Home Purchase Calculator</h1>
+    <p class="header-sub">Compare Traditional Financing vs. Reach™ Zero-Down Exclusive Program</p>
+  </div>
+</header>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="page-wrap">
+
+  <!-- ── Property Details ── -->
+  <section class="card property-section">
+    <h2 class="section-heading">Property &amp; Scenario Details</h2>
+    <div class="input-grid four-col">
+
+      <div class="field-group">
+        <label for="homePrice">Home Purchase Price</label>
+        <div class="prefix-input">
+          <span class="prefix">$</span>
+          <input id="homePrice" type="number" value="350000" min="50000" max="3000000" step="5000" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="loanTerm">Loan Term</label>
+        <select id="loanTerm">
+          <option value="30" selected>30 Years</option>
+          <option value="20">20 Years</option>
+          <option value="15">15 Years</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="appreciation">Annual Home Appreciation</label>
+        <div class="slider-row">
+          <input id="appreciationSlider" type="range" min="0" max="10" step="0.1" value="3.5" />
+          <input id="appreciation" type="number" class="sl-val" min="0" max="10" step="0.1" value="3.5" />
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="taxRate">Annual Property Tax Rate</label>
+        <div class="slider-row">
+          <input id="taxRateSlider" type="range" min="0" max="3" step="0.05" value="1.2" />
+          <input id="taxRate" type="number" class="sl-val" min="0" max="3" step="0.05" value="1.2" />
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="insuranceRate">Homeowners Insurance Rate</label>
+        <div class="slider-row">
+          <input id="insuranceRateSlider" type="range" min="0" max="2" step="0.05" value="0.5" />
+          <input id="insuranceRate" type="number" class="sl-val" min="0" max="2" step="0.05" value="0.5" />
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="monthlySavings">Monthly Savings Capacity</label>
+        <div class="prefix-input">
+          <span class="prefix">$</span>
+          <input id="monthlySavings" type="number" value="1000" min="100" max="10000" step="50" />
+        </div>
+        <div class="field-hint">Used to estimate time-to-save for down payment</div>
+      </div>
+
+      <div class="field-group">
+        <label for="investReturn">Investment Return Rate</label>
+        <div class="slider-row">
+          <input id="investReturnSlider" type="range" min="1" max="15" step="0.25" value="7" />
+          <input id="investReturn" type="number" class="sl-val" min="1" max="15" step="0.25" value="7" />
+          <span class="unit">%</span>
+        </div>
+        <div class="field-hint">If upfront savings were invested</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Two-Program Comparison ── -->
+  <div class="programs-row">
+
+    <!-- Traditional Lending -->
+    <section class="card program-card trad-card">
+      <div class="prog-header trad-header">
+        <div class="prog-tag">CONVENTIONAL LOAN</div>
+        <h2>Traditional Lending</h2>
+        <p>Down payment + closing costs required at closing</p>
+      </div>
+
+      <div class="prog-inputs">
+
+        <div class="field-group">
+          <label for="downPayment">Down Payment</label>
+          <div class="slider-row">
+            <input id="downPaymentSlider" type="range" min="3" max="50" step="1" value="20" />
+            <input id="downPayment" type="number" class="sl-val" min="3" max="50" step="1" value="20" />
+            <span class="unit">%</span>
+          </div>
+          <div class="calc-note" id="downPaymentAmt">= $70,000</div>
+        </div>
+
+        <div class="field-group">
+          <label for="tradRate">Interest Rate</label>
+          <div class="slider-row">
+            <input id="tradRateSlider" type="range" min="3" max="12" step="0.125" value="7.0" />
+            <input id="tradRate" type="number" class="sl-val" min="3" max="12" step="0.125" value="7.0" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="pmiRate">PMI Rate (if &lt; 20% down)</label>
+          <div class="slider-row">
+            <input id="pmiRateSlider" type="range" min="0" max="2" step="0.05" value="0.75" />
+            <input id="pmiRate" type="number" class="sl-val" min="0" max="2" step="0.05" value="0.75" />
+            <span class="unit">%</span>
+          </div>
+          <div class="calc-note" id="tradPmiNote"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="closingCosts">Closing Costs</label>
+          <div class="slider-row">
+            <input id="closingCostsSlider" type="range" min="1" max="6" step="0.25" value="3.0" />
+            <input id="closingCosts" type="number" class="sl-val" min="1" max="6" step="0.25" value="3.0" />
+            <span class="unit">%</span>
+          </div>
+          <div class="calc-note" id="closingCostsAmt">= $10,500</div>
+        </div>
+
+      </div>
+
+      <div class="prog-results trad-results">
+        <div class="result-row highlight-row">
+          <span class="rl">Upfront Cash Required</span>
+          <span class="rv big" id="tradUpfront">$80,500</span>
+        </div>
+        <div class="result-row">
+          <span class="rl">Loan Amount</span>
+          <span class="rv" id="tradLoan">$280,000</span>
+        </div>
+        <div class="result-row">
+          <span class="rl">Monthly P&amp;I</span>
+          <span class="rv" id="tradMonthlyPI">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rl">Monthly Tax + Insurance</span>
+          <span class="rv" id="tradMonthlyTI">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rl">Monthly PMI</span>
+          <span class="rv" id="tradMonthlyPMI">—</span>
+        </div>
+        <div class="result-row total-row">
+          <span class="rl">Total Monthly (PITI)</span>
+          <span class="rv big" id="tradMonthly">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Down Program -->
+    <section class="card program-card zd-card">
+      <div class="prog-header zd-header">
+        <div class="prog-tag exclusive">EXCLUSIVE PROGRAM</div>
+        <h2><span class="reach-text">Reach™</span> Zero-Down</h2>
+        <p>Powered by <strong>PRMI</strong> &amp; <strong>ZeroDownHomes.ai</strong></p>
+      </div>
+
+      <div class="prog-inputs">
+
+        <div class="field-group">
+          <label>Down Payment</label>
+          <div class="waived-badge">
+            <span class="check-icon">✓</span>
+            <span>$0 — WAIVED</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="zdRate">Interest Rate</label>
+          <div class="slider-row">
+            <input id="zdRateSlider" type="range" min="3" max="12" step="0.125" value="7.25" />
+            <input id="zdRate" type="number" class="sl-val" min="3" max="12" step="0.125" value="7.25" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>PMI</label>
+          <div class="toggle-line">
+            <label class="toggle-switch">
+              <input id="zdPmiEnabled" type="checkbox" checked />
+              <span class="toggle-track"></span>
+            </label>
+            <span id="zdPmiLabel">Included</span>
+          </div>
+          <div class="slider-row" id="zdPmiRateGroup">
+            <input id="zdPmiRateSlider" type="range" min="0" max="2" step="0.05" value="0.75" />
+            <input id="zdPmiRate" type="number" class="sl-val" min="0" max="2" step="0.05" value="0.75" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Closing Costs</label>
+          <div class="waived-badge">
+            <span class="check-icon">✓</span>
+            <span>$0 — WAIVED</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="prog-results zd-results">
+        <div class="result-row highlight-row green-row">
+          <span class="rl">Upfront Cash Required</span>
+          <span class="rv big green-val">$0</span>
+        </div>
+        <div class="result-row">
+          <span class="rl">Loan Amount</span>
+          <span class="rv" id="zdLoan">$350,000</span>
+        </div>
+        <div class="result-row">
+          <span class="rl">Monthly P&amp;I</span>
+          <span class="rv" id="zdMonthlyPI">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rl">Monthly Tax + Insurance</span>
+          <span class="rv" id="zdMonthlyTI">—</span>
+        </div>
+        <div class="result-row">
+          <span class="rl">Monthly PMI</span>
+          <span class="rv" id="zdMonthlyPMI">—</span>
+        </div>
+        <div class="result-row total-row">
+          <span class="rl">Total Monthly (PITI)</span>
+          <span class="rv big" id="zdMonthly">—</span>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /programs-row -->
+
+  <!-- ── Savings Metrics ── -->
+  <section class="card metrics-section">
+    <h2 class="section-heading">Your Savings with Reach™ Zero-Down</h2>
+    <div class="metrics-grid">
+
+      <div class="metric-tile gold-tile">
+        <div class="mt-icon">💰</div>
+        <div class="mt-label">Immediate Cash Saved</div>
+        <div class="mt-value" id="immediateSavings">—</div>
+        <div class="mt-sub">No down payment or closing costs</div>
+      </div>
+
+      <div class="metric-tile blue-tile">
+        <div class="mt-icon">📅</div>
+        <div class="mt-label">Years Saved Waiting</div>
+        <div class="mt-value" id="timeSaved">—</div>
+        <div class="mt-sub">vs. saving monthly for down payment</div>
+      </div>
+
+      <div class="metric-tile purple-tile">
+        <div class="mt-icon">📊</div>
+        <div class="mt-label">Monthly Cost Difference</div>
+        <div class="mt-value" id="extraMonthly">—</div>
+        <div class="mt-sub">Zero-Down vs. Traditional</div>
+      </div>
+
+      <div class="metric-tile green-tile">
+        <div class="mt-icon">🏠</div>
+        <div class="mt-label">Equity at 5 Years (ZD)</div>
+        <div class="mt-value" id="equityAt5">—</div>
+        <div class="mt-sub">Home equity built with Zero-Down</div>
+      </div>
+
+      <div class="metric-tile navy-tile">
+        <div class="mt-icon">⚖️</div>
+        <div class="mt-label">Cost Break-Even</div>
+        <div class="mt-value" id="breakEvenYear">—</div>
+        <div class="mt-sub" id="breakEvenNote">Year when cumulative costs equalize</div>
+      </div>
+
+      <div class="metric-tile rose-tile">
+        <div class="mt-icon">📈</div>
+        <div class="mt-label">Invested Savings at 10 Yrs</div>
+        <div class="mt-value" id="investAt10">—</div>
+        <div class="mt-sub">If upfront savings were invested</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Charts ── -->
+  <section class="card charts-section">
+    <h2 class="section-heading">Financial Analysis Over Time</h2>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="cost">Total Cost</button>
+      <button class="tab-btn" data-tab="equity">Home Equity</button>
+      <button class="tab-btn" data-tab="breakdown">Monthly Breakdown</button>
+      <button class="tab-btn" data-tab="invest">Investment Impact</button>
+    </div>
+
+    <div class="chart-pane" id="tab-cost">
+      <canvas id="costChart"></canvas>
+      <p class="chart-note">Cumulative total cost including upfront costs and all monthly payments (PITI). Lower = better. Zero-Down starts at $0 but may exceed Traditional over time.</p>
+    </div>
+    <div class="chart-pane hidden" id="tab-equity">
+      <canvas id="equityChart"></canvas>
+      <p class="chart-note">Estimated home equity over time based on loan paydown and home appreciation. Renting line = $0 equity for reference.</p>
+    </div>
+    <div class="chart-pane hidden" id="tab-breakdown">
+      <canvas id="breakdownChart"></canvas>
+      <p class="chart-note">Monthly payment components at year 1. PMI drops off once 20% equity is reached.</p>
+    </div>
+    <div class="chart-pane hidden" id="tab-invest">
+      <canvas id="investChart"></canvas>
+      <p class="chart-note">If you invested the upfront savings (down payment + closing costs) at the selected return rate, this shows its growth vs. the cumulative extra monthly cost of Zero-Down.</p>
+    </div>
+  </section>
+
+  <!-- ── Year-by-Year Table ── -->
+  <section class="card table-section">
+    <h2 class="section-heading">Year-by-Year Comparison</h2>
+    <div class="table-scroll">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Home Value</th>
+            <th class="trad-col">Trad. Monthly</th>
+            <th class="trad-col">Trad. Cumulative Cost</th>
+            <th class="trad-col">Trad. Equity</th>
+            <th class="zd-col">ZD Monthly</th>
+            <th class="zd-col">ZD Cumulative Cost</th>
+            <th class="zd-col">ZD Equity</th>
+            <th>Cost Advantage</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-badge">Reach™ Exclusive Program</div>
+      <h2>Ready to Buy Your Home with Zero Down?</h2>
+      <p>Stop waiting to save. Start building equity today with the Reach™ Zero-Down Program — exclusively through PRMI and ZeroDownHomes.ai.</p>
+      <div class="cta-btns">
+        <a href="https://zerodownhomes.ai" target="_blank" class="btn-primary">Apply Now — ZeroDownHomes.ai</a>
+        <a href="https://www.primeres.com" target="_blank" class="btn-secondary">Talk to a PRMI Loan Officer</a>
+      </div>
+      <p class="cta-disclaimer">Calculator is for educational and comparison purposes only. Not a commitment to lend. Rates, program terms, and availability subject to change. Contact PRMI for current program details and eligibility.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>© 2025 Collab180 &nbsp;|&nbsp; Powered by <strong>PRMI</strong> &amp; <strong>ZeroDownHomes.ai</strong> &nbsp;|&nbsp; Reach™ Zero-Down Program</p>
+    <p class="footer-legal">This calculator provides estimates for educational purposes only. Results are not a guarantee of loan terms, rates, or program availability. Subject to credit approval. PRMI is an Equal Housing Lender.</p>
+  </div>
+</footer>
+
+<script src="js/calculator.js"></script>
+</body>
+</html>
